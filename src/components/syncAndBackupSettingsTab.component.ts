@@ -344,7 +344,7 @@ interface UpdateInfo {
                                 <span [class.d-none]="!isTestingConnection">{{ t('SYNC_BACKUP.SYNC.STATUS_TESTING') }}</span>
                             </button>
                             <span class="small text-muted" *ngIf="connectionTestResult?.latencyMs">
-                                Response time: <strong>{{ connectionTestResult?.latencyMs }} ms</strong>
+                                {{ t('SYNC_BACKUP.COMMON.RESPONSE_TIME') }} <strong>{{ connectionTestResult?.latencyMs }} ms</strong>
                             </span>
                         </div>
 
@@ -482,7 +482,7 @@ interface UpdateInfo {
                     <div class="alert alert-secondary d-flex align-items-center gap-2 mb-0 small">
                         <span>ℹ️</span>
                         <div>
-                            <strong>Cross-Platform Safety:</strong> System-specific parameters (such as <code>/bin/zsh</code> vs <code>powershell.exe</code> shell executables, window hotkeys, and window geometry) are kept local on each machine and never overwritten.
+                            <strong>{{ t('SYNC_BACKUP.SYNC.CROSS_PLATFORM_SAFETY_TITLE') }}</strong> {{ t('SYNC_BACKUP.SYNC.CROSS_PLATFORM_SAFETY_DESC') }}
                         </div>
                     </div>
                 </div>
@@ -579,11 +579,11 @@ interface UpdateInfo {
                                 [(ngModel)]="formData.syncIntervalMinutes"
                                 (ngModelChange)="onFieldChange('syncIntervalMinutes', $event)"
                             >
-                                <option [ngValue]="5">Every 5 minutes</option>
-                                <option [ngValue]="15">Every 15 minutes (Recommended)</option>
-                                <option [ngValue]="30">Every 30 minutes</option>
-                                <option [ngValue]="60">Every 1 hour</option>
-                                <option [ngValue]="360">Every 6 hours</option>
+                                <option [ngValue]="5">{{ t('SYNC_BACKUP.SYNC.INTERVAL_5') }}</option>
+                                <option [ngValue]="15">{{ t('SYNC_BACKUP.SYNC.INTERVAL_15') }}</option>
+                                <option [ngValue]="30">{{ t('SYNC_BACKUP.SYNC.INTERVAL_30') }}</option>
+                                <option [ngValue]="60">{{ t('SYNC_BACKUP.SYNC.INTERVAL_1H') }}</option>
+                                <option [ngValue]="360">{{ t('SYNC_BACKUP.SYNC.INTERVAL_6H') }}</option>
                             </select>
                         </div>
                     </div>
@@ -642,13 +642,13 @@ interface UpdateInfo {
                         [disabled]="isLoadingCluster || !isSyncConfigured()"
                         (click)="loadClusterDevices()"
                     >
-                        <span [class.d-none]="isLoadingCluster">🔄 Refresh Roster</span>
-                        <span [class.d-none]="!isLoadingCluster">⏳ Loading...</span>
+                        <span [class.d-none]="isLoadingCluster">{{ t('SYNC_BACKUP.COMMON.REFRESH_ROSTER') }}</span>
+                        <span [class.d-none]="!isLoadingCluster">{{ t('SYNC_BACKUP.COMMON.LOADING') }}</span>
                     </button>
                 </div>
                 <div class="card-body">
                     <div class="text-muted small text-center py-3" *ngIf="clusterMembers.length === 0 && !isLoadingCluster">
-                        No peer devices found yet in cluster registry. Click <strong>{{ t('SYNC_BACKUP.SYNC.NOW') }}</strong> to register this device.
+                        {{ t('SYNC_BACKUP.SYNC.NO_PEER_DEVICES', { action: t('SYNC_BACKUP.SYNC.NOW') }) }}
                     </div>
                     <div class="table-responsive" *ngIf="clusterMembers.length > 0">
                         <table class="table table-sm align-middle mb-0">
@@ -656,7 +656,7 @@ interface UpdateInfo {
                                 <tr>
                                     <th>{{ t('SYNC_BACKUP.SYNC.COL_DEVICE_NAME') }}</th>
                                     <th>{{ t('SYNC_BACKUP.SYNC.COL_PLATFORM') }}</th>
-                                    <th>Security</th>
+                                    <th>{{ t('SYNC_BACKUP.COMMON.SECURITY') }}</th>
                                     <th>{{ t('SYNC_BACKUP.SYNC.COL_LAST_SEEN') }}</th>
                                     <th>{{ t('SYNC_BACKUP.SYNC.COL_DEVICE_ID') }}</th>
                                 </tr>
@@ -664,7 +664,7 @@ interface UpdateInfo {
                             <tbody>
                                 <tr *ngFor="let member of clusterMembers">
                                     <td>
-                                        <strong>{{ member.deviceName || 'Unknown Device' }}</strong>
+                                        <strong>{{ member.deviceName || t('SYNC_BACKUP.COMMON.UNKNOWN_DEVICE') }}</strong>
                                         <span class="badge bg-primary ms-1" *ngIf="member.deviceId === thisDeviceId">{{ t('SYNC_BACKUP.SYNC.THIS_DEVICE_BADGE') }}</span>
                                     </td>
                                     <td>
@@ -672,10 +672,10 @@ interface UpdateInfo {
                                     </td>
                                     <td>
                                         <span class="badge bg-success" *ngIf="member.isEncrypted">
-                                            🔐 Encrypted (Epoch #{{ member.keyEpoch || 1 }})
+                                            {{ t('SYNC_BACKUP.SYNC.ENCRYPTED_EPOCH', { epoch: member.keyEpoch || 1 }) }}
                                         </span>
                                         <span class="badge bg-secondary" *ngIf="!member.isEncrypted">
-                                            🔓 Plaintext
+                                            {{ t('SYNC_BACKUP.SYNC.PLAINTEXT') }}
                                         </span>
                                     </td>
                                     <td class="small text-muted">{{ formatClusterDate(member.lastSeenAt) }}</td>
@@ -793,7 +793,7 @@ interface UpdateInfo {
                             <option [ngValue]="50">50 snapshots</option>
                         </select>
                         <div class="form-text">
-                            Older snapshots are automatically rotated and pruned on both local disk and remote storage.
+                            {{ t('SYNC_BACKUP.BACKUPS.OLDER_ROTATED') }}
                         </div>
                     </div>
                 </div>
@@ -854,7 +854,7 @@ interface UpdateInfo {
                         [disabled]="isLoadingBackups"
                         (click)="loadRemoteBackups()"
                     >
-                        🔄 Refresh Remote
+                        {{ t('SYNC_BACKUP.COMMON.REFRESH_REMOTE') }}
                     </button>
                     <button
                         type="button"
@@ -872,7 +872,7 @@ interface UpdateInfo {
                 <div class="card mb-3">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <span class="fw-bold">{{ t('SYNC_BACKUP.BACKUPS.VIEW_LOCAL') }}</span>
-                        <span class="text-muted small">Max retention: {{ formData.maxBackupsToKeep }}</span>
+                        <span class="text-muted small">{{ t('SYNC_BACKUP.BACKUPS.MAX_RETENTION', { count: formData.maxBackupsToKeep }) }}</span>
                     </div>
                     <div class="card-body p-0">
                         <div class="p-4 text-center text-muted" [class.d-none]="localBackups.length > 0">
@@ -900,7 +900,7 @@ interface UpdateInfo {
                                                 [class.bg-secondary]="item.trigger === 'Startup'"
                                                 [class.bg-danger]="item.trigger === 'Pre-Restore'"
                                             >
-                                                {{ item.trigger }}
+                                                {{ getTriggerLabel(item.trigger) }}
                                             </span>
                                         </td>
                                         <td class="text-nowrap">
@@ -922,7 +922,7 @@ interface UpdateInfo {
                                                 <button
                                                     type="button"
                                                     class="btn btn-sm btn-outline-primary py-1 px-2 text-nowrap"
-                                                    title="Restore configuration snapshot"
+                                                    [title]="t('SYNC_BACKUP.BACKUPS.TITLE_RESTORE_LOCAL')"
                                                     (click)="restoreLocalBackup(item)"
                                                 >
                                                     ↩️ {{ t('SYNC_BACKUP.BACKUPS.RESTORE') }}
@@ -931,7 +931,7 @@ interface UpdateInfo {
                                                     type="button"
                                                     class="btn btn-sm btn-outline-info py-1 px-2 text-nowrap"
                                                     [disabled]="!isSyncConfigured()"
-                                                    [title]="isSyncConfigured() ? 'Upload to remote /backups/' : 'Configure Sync first to upload'"
+                                                    [title]="isSyncConfigured() ? t('SYNC_BACKUP.BACKUPS.TITLE_UPLOAD_OK') : t('SYNC_BACKUP.BACKUPS.TITLE_UPLOAD_NOT_CONFIGURED')"
                                                     (click)="uploadLocalToRemote(item)"
                                                 >
                                                     ☁️ {{ t('SYNC_BACKUP.BACKUPS.UPLOAD_REMOTE') }}
@@ -939,7 +939,7 @@ interface UpdateInfo {
                                                 <button
                                                     type="button"
                                                     class="btn btn-sm btn-outline-danger py-1 px-2 text-nowrap"
-                                                    title="Delete local snapshot"
+                                                    [title]="t('SYNC_BACKUP.BACKUPS.TITLE_DELETE_LOCAL')"
                                                     (click)="deleteLocalBackup(item)"
                                                 >
                                                     🗑️ {{ t('SYNC_BACKUP.BACKUPS.DELETE') }}
@@ -959,14 +959,13 @@ interface UpdateInfo {
                 <!-- When Sync is NOT configured: Helpful Onboarding Card -->
                 <div class="card p-4 text-center my-3" [class.d-none]="isSyncConfigured()">
                     <div class="mb-2 fs-2">☁️🔒</div>
-                    <h5 class="fw-bold">Remote Backups Inactive</h5>
+                    <h5 class="fw-bold">{{ t('SYNC_BACKUP.BACKUPS.REMOTE_INACTIVE_TITLE') }}</h5>
                     <p class="text-muted mx-auto" style="max-width: 500px;">
-                        Remote backups are stored in the <code>/backups/</code> folder of your sync destination.
-                        To activate remote backups, please configure your <strong>WebDAV server</strong> or <strong>Local Directory</strong> in the Sync tab first.
+                        {{ t('SYNC_BACKUP.BACKUPS.REMOTE_INACTIVE_DESC') }}
                     </p>
                     <div>
                         <button type="button" class="btn btn-primary" (click)="setTab('sync')">
-                            ⚙️ Go to Sync Settings
+                            {{ t('SYNC_BACKUP.BACKUPS.GO_TO_SYNC') }}
                         </button>
                     </div>
                 </div>
@@ -975,7 +974,7 @@ interface UpdateInfo {
                 <div class="card mb-3" [class.d-none]="!isSyncConfigured()">
                     <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                         <div class="d-flex align-items-center gap-2 flex-wrap">
-                            <span class="fw-bold">Remote Snapshots</span>
+                            <span class="fw-bold">{{ t('SYNC_BACKUP.BACKUPS.REMOTE_SNAPSHOTS') }}</span>
                             <span class="badge bg-success">{{ remoteTargetDescription }}</span>
 
                             <!-- Device Selector Dropdown -->
@@ -990,34 +989,32 @@ interface UpdateInfo {
                                     <option *ngFor="let dev of remoteBackupDevices" [value]="dev.deviceId">
                                         {{ dev.deviceName }}{{ dev.isCurrent ? ' (This Device)' : '' }} ({{ dev.count }})
                                     </option>
-                                    <option value="all">
-                                        🌐 All Devices
-                                    </option>
+                                    <option value="all">{{ t('SYNC_BACKUP.BACKUPS.ALL_DEVICES') }}</option>
                                 </select>
                             </div>
                         </div>
-                        <span class="text-muted small">Auto-rotated (Max: {{ formData.maxBackupsToKeep }})</span>
+                        <span class="text-muted small">{{ t('SYNC_BACKUP.BACKUPS.AUTO_ROTATED', { count: formData.maxBackupsToKeep }) }}</span>
                     </div>
                     <div class="card-body p-0">
                         <div class="p-4 text-center text-muted" [class.d-none]="!isLoadingBackups">
-                            ⏳ Fetching remote backups list...
+                            {{ t('SYNC_BACKUP.BACKUPS.FETCHING_REMOTE') }}
                         </div>
                         <div
                             class="p-4 text-center text-muted"
                             [class.d-none]="isLoadingBackups || remoteBackups.length > 0"
                         >
-                            No remote backups found on {{ remoteTargetDescription }}. Click <strong>«☁️ Create Remote Backup»</strong> or upload a local snapshot.
+                            {{ t('SYNC_BACKUP.BACKUPS.NO_REMOTE_BACKUPS', { target: remoteTargetDescription }) }}
                         </div>
                         <div class="table-responsive" [class.d-none]="isLoadingBackups || remoteBackups.length === 0">
                             <table class="table table-hover m-0 align-middle">
                                 <thead>
                                     <tr>
-                                        <th style="width: 170px;">Date &amp; Time</th>
-                                        <th *ngIf="selectedRemoteBackupDeviceId === 'all'" style="width: 150px;">Device</th>
-                                        <th style="width: 110px;">Trigger</th>
-                                        <th style="width: 150px;">Security</th>
-                                        <th style="width: 80px;">Size</th>
-                                        <th class="text-end" style="width: 180px;">Actions</th>
+                                        <th style="width: 170px;">{{ t('SYNC_BACKUP.COMMON.DATE_TIME') }}</th>
+                                        <th *ngIf="selectedRemoteBackupDeviceId === 'all'" style="width: 150px;">{{ t('SYNC_BACKUP.COMMON.DEVICE') }}</th>
+                                        <th style="width: 110px;">{{ t('SYNC_BACKUP.COMMON.TRIGGER') }}</th>
+                                        <th style="width: 150px;">{{ t('SYNC_BACKUP.COMMON.SECURITY') }}</th>
+                                        <th style="width: 80px;">{{ t('SYNC_BACKUP.COMMON.SIZE') }}</th>
+                                        <th class="text-end" style="width: 180px;">{{ t('SYNC_BACKUP.COMMON.ACTIONS') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -1034,7 +1031,7 @@ interface UpdateInfo {
                                                 [class.bg-secondary]="item.trigger === 'Startup'"
                                                 [class.bg-danger]="item.trigger === 'Pre-Restore'"
                                             >
-                                                {{ item.trigger }}
+                                                {{ getTriggerLabel(item.trigger) }}
                                             </span>
                                         </td>
                                         <td class="text-nowrap">
@@ -1056,18 +1053,18 @@ interface UpdateInfo {
                                                 <button
                                                     type="button"
                                                     class="btn btn-sm btn-outline-primary py-1 px-2 text-nowrap"
-                                                    title="Download and restore remote snapshot"
+                                                    [title]="t('SYNC_BACKUP.BACKUPS.TITLE_RESTORE_REMOTE')"
                                                     (click)="restoreRemoteBackup(item)"
                                                 >
-                                                    ⬇️ Restore
+                                                    ⬇️ {{ t('SYNC_BACKUP.BACKUPS.RESTORE') }}
                                                 </button>
                                                 <button
                                                     type="button"
                                                     class="btn btn-sm btn-outline-danger py-1 px-2 text-nowrap"
-                                                    title="Delete remote snapshot"
+                                                    [title]="t('SYNC_BACKUP.BACKUPS.TITLE_DELETE_REMOTE')"
                                                     (click)="deleteRemoteBackup(item)"
                                                 >
-                                                    🗑️ Delete
+                                                    🗑️ {{ t('SYNC_BACKUP.BACKUPS.DELETE') }}
                                                 </button>
                                             </div>
                                         </td>
@@ -1135,7 +1132,7 @@ interface UpdateInfo {
                                     <input
                                         [type]="showOldPassword ? 'text' : 'password'"
                                         class="form-control"
-                                        placeholder="Enter current password to verify..."
+                                        [placeholder]="t('SYNC_BACKUP.SECURITY.PLACEHOLDER_CURRENT')"
                                         [value]="oldPasswordInput"
                                         (input)="oldPasswordInput = $any($event.target).value"
                                     />
@@ -1156,7 +1153,7 @@ interface UpdateInfo {
                                         <input
                                             [type]="showNewPassword ? 'text' : 'password'"
                                             class="form-control"
-                                            placeholder="Enter strong password (min 6 chars)..."
+                                            [placeholder]="t('SYNC_BACKUP.SECURITY.PLACEHOLDER_NEW')"
                                             [value]="newPasswordInput"
                                             (input)="onNewPasswordInput($any($event.target).value)"
                                         />
@@ -1175,7 +1172,7 @@ interface UpdateInfo {
                                         <input
                                             [type]="showConfirmPassword ? 'text' : 'password'"
                                             class="form-control"
-                                            placeholder="Repeat new password..."
+                                            [placeholder]="t('SYNC_BACKUP.SECURITY.PLACEHOLDER_CONFIRM')"
                                             [value]="confirmPasswordInput"
                                             (input)="onConfirmPasswordInput($any($event.target).value)"
                                         />
@@ -1193,13 +1190,13 @@ interface UpdateInfo {
                             <!-- Live Password Matching & Strength Feedback -->
                             <div class="mb-3">
                                 <div class="small fw-semibold" [class.d-none]="passwordsMatch || !confirmPasswordInput" style="color: #ff6b6b !important;">
-                                    ✗ Passwords do not match.
+                                    {{ t('SYNC_BACKUP.SECURITY.PASSWORDS_MISMATCH') }}
                                 </div>
                                 <div class="small fw-semibold" [class.d-none]="!passwordsMatch || !newPasswordInput" style="color: #20c997 !important;">
-                                    ✓ Passwords match.
+                                    {{ t('SYNC_BACKUP.SECURITY.PASSWORDS_MATCH') }}
                                 </div>
                                 <div class="small" [class.d-none]="!newPasswordInput || newPasswordInput.length >= 6" style="color: #ffc107 !important;">
-                                    ⚠️ Password should be at least 6 characters long.
+                                    {{ t('SYNC_BACKUP.SECURITY.PASSWORD_MIN_LENGTH') }}
                                 </div>
                             </div>
 
@@ -1216,7 +1213,7 @@ interface UpdateInfo {
                                     <strong>{{ t('SYNC_BACKUP.SECURITY.RE_ENCRYPT_LOCAL') }}</strong>
                                 </label>
                                 <div class="text-muted small">
-                                    Decrypts your local snapshots with the previous password and re-encrypts them with the new one.
+                                    {{ t('SYNC_BACKUP.SECURITY.RE_ENCRYPT_LOCAL_DESC') }}
                                 </div>
                             </div>
 
@@ -1234,16 +1231,16 @@ interface UpdateInfo {
             </div>
 
             <div class="card mb-3">
-                <div class="card-header fw-bold">Tabby Vault Integration</div>
+                <div class="card-header fw-bold">{{ t('SYNC_BACKUP.SECURITY.VAULT_INTEGRATION_TITLE') }}</div>
                 <div class="card-body">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <div class="fw-bold">Vault Security Status</div>
+                            <div class="fw-bold">{{ t('SYNC_BACKUP.SECURITY.VAULT_SECURITY_STATUS') }}</div>
                             <div class="text-muted small">
-                                Tabby Vault master passphrase encrypts your credentials locally.
+                                {{ t('SYNC_BACKUP.SECURITY.VAULT_SECURITY_DESC') }}
                             </div>
                         </div>
-                        <span class="badge bg-success">Active &amp; Protected</span>
+                        <span class="badge bg-success">{{ t('SYNC_BACKUP.SECURITY.VAULT_ACTIVE_PROTECTED') }}</span>
                     </div>
                 </div>
             </div>
@@ -1272,7 +1269,7 @@ interface UpdateInfo {
                         class="btn btn-sm btn-outline-secondary"
                         (click)="openUrl(updateInfo?.url || 'https://github.com/adelantad0/tabby-sync-and-backup/releases/latest')"
                     >
-                        GitHub ↗
+                        {{ t('SYNC_BACKUP.COMMON.GITHUB') }}
                     </button>
                 </div>
             </div>
@@ -1290,8 +1287,8 @@ interface UpdateInfo {
                     </div>
                     <div class="d-flex justify-content-center gap-2 mb-4">
                         <span class="badge bg-primary">{{ t('SYNC_BACKUP.ABOUT.VERSION') }} {{ pluginVersion }}</span>
-                        <span class="badge bg-info text-dark">MIT License</span>
-                        <span class="badge bg-secondary">Author: adelantad0</span>
+                        <span class="badge bg-info text-dark">{{ t('SYNC_BACKUP.ABOUT.MIT_LICENSE') }}</span>
+                        <span class="badge bg-secondary">{{ t('SYNC_BACKUP.ABOUT.AUTHOR_LINE') }}</span>
                     </div>
 
                     <div class="d-flex justify-content-center flex-wrap gap-2 mb-3">
@@ -1323,7 +1320,7 @@ interface UpdateInfo {
                             (click)="checkForUpdates()"
                         >
                             <span [class.d-none]="isCheckingUpdates">🔄 {{ t('SYNC_BACKUP.ABOUT.CHECK_UPDATES') }}</span>
-                            <span [class.d-none]="!isCheckingUpdates">⏳ Checking...</span>
+                            <span [class.d-none]="!isCheckingUpdates">{{ t('SYNC_BACKUP.ABOUT.CHECKING') }}</span>
                         </button>
                     </div>
 
@@ -1343,9 +1340,9 @@ interface UpdateInfo {
             <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                     <div class="d-flex align-items-center gap-2">
-                        <span class="fw-bold">📜 Release Notes &amp; Version History</span>
-                        <span class="badge bg-success" *ngIf="changelogSource === 'github'">Online (GitHub)</span>
-                        <span class="badge bg-secondary" *ngIf="changelogSource === 'local'">Bundled</span>
+                        <span class="fw-bold">{{ t('SYNC_BACKUP.ABOUT.RELEASE_NOTES_TITLE') }}</span>
+                        <span class="badge bg-success" *ngIf="changelogSource === 'github'">{{ t('SYNC_BACKUP.ABOUT.ONLINE_GITHUB') }}</span>
+                        <span class="badge bg-secondary" *ngIf="changelogSource === 'local'">{{ t('SYNC_BACKUP.ABOUT.BUNDLED') }}</span>
                     </div>
                     <div class="d-flex align-items-center gap-2">
                         <button
@@ -1353,30 +1350,30 @@ interface UpdateInfo {
                             class="btn btn-sm btn-outline-secondary"
                             [disabled]="isLoadingChangelog"
                             (click)="refreshChangelog()"
-                            title="Refresh Release Notes from GitHub"
+                            [title]="t('SYNC_BACKUP.ABOUT.REFRESH_TITLE')"
                         >
-                            <span [class.d-none]="isLoadingChangelog">🔄 Refresh</span>
-                            <span [class.d-none]="!isLoadingChangelog">⏳ Loading...</span>
+                            <span [class.d-none]="isLoadingChangelog">{{ t('SYNC_BACKUP.COMMON.REFRESH') }}</span>
+                            <span [class.d-none]="!isLoadingChangelog">{{ t('SYNC_BACKUP.COMMON.LOADING') }}</span>
                         </button>
                         <button
                             type="button"
                             class="btn btn-sm btn-outline-secondary"
                             (click)="openUrl('https://github.com/adelantad0/tabby-sync-and-backup/releases')"
                         >
-                            View on GitHub ↗
+                            {{ t('SYNC_BACKUP.COMMON.VIEW_ON_GITHUB') }}
                         </button>
                     </div>
                 </div>
                 <div class="card-body changelog-scroll-container">
                     <div *ngIf="isLoadingChangelog && changelogEntries.length === 0" class="text-center py-3 text-muted">
-                        <i class="fas fa-spinner fa-spin me-2"></i> Loading release history...
+                        <i class="fas fa-spinner fa-spin me-2"></i> {{ t('SYNC_BACKUP.ABOUT.LOADING_RELEASE_HISTORY') }}
                     </div>
                     <div *ngIf="!isLoadingChangelog && changelogEntries.length === 0" class="text-muted small">
-                        No release notes found.
+                        {{ t('SYNC_BACKUP.ABOUT.NO_RELEASE_NOTES') }}
                     </div>
                     <div *ngFor="let item of changelogEntries; let last = last" class="mb-3">
                         <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                            <span class="badge bg-primary" *ngIf="item.version === pluginVersion">v{{ item.version }} (Current)</span>
+                            <span class="badge bg-primary" *ngIf="item.version === pluginVersion">v{{ item.version }} {{ t('SYNC_BACKUP.ABOUT.CURRENT') }}</span>
                             <span class="badge bg-secondary" *ngIf="item.version !== pluginVersion">v{{ item.version }}</span>
                             <span class="text-muted small" *ngIf="item.date">{{ item.date }}</span>
                         </div>
@@ -2112,28 +2109,28 @@ export class SyncAndBackupSettingsTabComponent implements OnInit {
     getEncryptionLabel(item: BackupSnapshotItem): string {
         switch (item.encryptionStatus) {
             case 'unencrypted':
-                return '📄 Plain'
+                return this.t('SYNC_BACKUP.SECURITY.ENCRYPTION_LABEL_PLAIN')
             case 'encrypted_matches':
-                return '🔓 Encrypted (OK)'
+                return this.t('SYNC_BACKUP.SECURITY.ENCRYPTION_LABEL_MATCHES')
             case 'encrypted_different':
-                return '🔒 Encrypted (Other Key)'
+                return this.t('SYNC_BACKUP.SECURITY.ENCRYPTION_LABEL_DIFFERENT')
             case 'encrypted_unknown':
-                return '🔒 Encrypted'
+                return this.t('SYNC_BACKUP.SECURITY.ENCRYPTION_LABEL_UNKNOWN')
             default:
-                return 'Unknown'
+                return this.t('SYNC_BACKUP.SECURITY.ENCRYPTION_LABEL_UNKNOWN_STATUS')
         }
     }
 
     getEncryptionTooltip(item: BackupSnapshotItem): string {
         switch (item.encryptionStatus) {
             case 'unencrypted':
-                return 'Unencrypted standard YAML file.'
+                return this.t('SYNC_BACKUP.SECURITY.ENCRYPTION_TOOLTIP_PLAIN')
             case 'encrypted_matches':
-                return 'Encrypted with AES-256-GCM. Verified to match current master password.'
+                return this.t('SYNC_BACKUP.SECURITY.ENCRYPTION_TOOLTIP_MATCHES')
             case 'encrypted_different':
-                return 'Encrypted with a different/previous password. You will be prompted for that password when restoring.'
+                return this.t('SYNC_BACKUP.SECURITY.ENCRYPTION_TOOLTIP_DIFFERENT')
             case 'encrypted_unknown':
-                return 'Encrypted remote payload.'
+                return this.t('SYNC_BACKUP.SECURITY.ENCRYPTION_TOOLTIP_UNKNOWN')
             default:
                 return ''
         }
@@ -2482,21 +2479,21 @@ export class SyncAndBackupSettingsTabComponent implements OnInit {
 
     async copyDiagnostics(): Promise<void> {
         const diagnostics = [
-            `--- Tabby Sync & Backup Diagnostics ---`,
-            `Plugin Version: v${this.pluginVersion}`,
-            `Tabby App Version: ${this.platform.getAppVersion?.() || 'Unknown'}`,
-            `Operating System: ${this.platform.getOSRelease?.() || process.platform}`,
-            `Storage Provider: ${this.formData.syncProvider || 'webdav'}`,
-            `Sync Enabled: ${!!this.formData.syncEnabled}`,
-            `Backup Enabled: ${!!this.formData.backupEnabled}`,
-            `Timestamp: ${new Date().toISOString()}`,
+            this.t('SYNC_BACKUP.ABOUT.DIAGNOSTICS_HEADER'),
+            this.t('SYNC_BACKUP.ABOUT.DIAGNOSTICS_PLUGIN_VERSION', { version: this.pluginVersion }),
+            this.t('SYNC_BACKUP.ABOUT.DIAGNOSTICS_APP_VERSION', { version: this.platform.getAppVersion?.() || this.t('SYNC_BACKUP.COMMON.UNKNOWN') }),
+            this.t('SYNC_BACKUP.ABOUT.DIAGNOSTICS_OS', { os: this.platform.getOSRelease?.() || process.platform }),
+            this.t('SYNC_BACKUP.ABOUT.DIAGNOSTICS_PROVIDER', { provider: this.formData.syncProvider || 'webdav' }),
+            this.t('SYNC_BACKUP.ABOUT.DIAGNOSTICS_SYNC_ENABLED', { enabled: !!this.formData.syncEnabled }),
+            this.t('SYNC_BACKUP.ABOUT.DIAGNOSTICS_BACKUP_ENABLED', { enabled: !!this.formData.backupEnabled }),
+            this.t('SYNC_BACKUP.ABOUT.DIAGNOSTICS_TIMESTAMP', { timestamp: new Date().toISOString() }),
         ].join('\n')
 
         try {
             await navigator.clipboard.writeText(diagnostics)
             this.notifications.notice(this.t('SYNC_BACKUP.NOTIFICATIONS.DIAGNOSTICS_COPIED'))
         } catch {
-            this.notifications.info('Diagnostics:\n' + diagnostics)
+            this.notifications.info(this.t('SYNC_BACKUP.NOTIFICATIONS.DIAGNOSTICS_FALLBACK', { diagnostics }))
         }
     }
 
@@ -2512,12 +2509,27 @@ export class SyncAndBackupSettingsTabComponent implements OnInit {
         }
     }
 
+    getTriggerLabel(trigger: string): string {
+        switch (trigger) {
+            case 'Manual':
+                return this.t('SYNC_BACKUP.BACKUPS.TRIGGER_MANUAL')
+            case 'Pre-Sync':
+                return this.t('SYNC_BACKUP.BACKUPS.TRIGGER_PRE_SYNC')
+            case 'Startup':
+                return this.t('SYNC_BACKUP.BACKUPS.TRIGGER_STARTUP')
+            case 'Pre-Restore':
+                return this.t('SYNC_BACKUP.BACKUPS.TRIGGER_PRE_RESTORE')
+            default:
+                return trigger
+        }
+    }
+
     triggerUpload(): void {
-        this.notifications.info('Sync & Backup: Uploading local configuration to remote...')
+        this.notifications.info(this.t('SYNC_BACKUP.NOTIFICATIONS.UPLOADING_LOCAL'))
     }
 
     triggerDownload(): void {
-        this.notifications.info('Sync & Backup: Downloading remote configuration...')
+        this.notifications.info(this.t('SYNC_BACKUP.NOTIFICATIONS.DOWNLOADING_REMOTE'))
     }
 
     private isNewerVersion(remoteVer: string, currentVer: string): boolean {

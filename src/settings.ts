@@ -12,13 +12,16 @@ import { registerTranslations } from './i18n'
 export class SyncAndBackupSettingsTabProvider extends SettingsTabProvider {
     id = 'sync-and-backup'
     icon = 'cloud'
-    title = 'Sync & Backup'
+    // Tabby's settings sidebar renders `{{ provider.title | translate }}`,
+    // so this must stay a translation key rather than an already-resolved
+    // string. Resolving it in the constructor bakes in whatever language was
+    // active at plugin-load time (usually en-US) and breaks localization.
+    title = 'SYNC_BACKUP.TAB_TITLE'
     weight = 10
 
     constructor(private translate: TranslateService) {
         super()
         registerTranslations(this.translate)
-        this.title = this.translate.instant('SYNC_BACKUP.TAB_TITLE')
     }
 
     getComponentType(): any {
