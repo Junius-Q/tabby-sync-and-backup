@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **Third-Party Plugin Settings Sync Options Losing Their Saved Values**: Added `syncPluginSettings` and `excludedPluginKeys` to the config provider defaults so Tabby's `ConfigProxy` forwards them to the persisted store and the enabled state and per-plugin selection survive a restart.
 - **Untranslated Placeholders in Plugin Messages and Dialogs**: Normalize the plugin dictionaries' single-brace `{name}` placeholders to Tabby's ngx-translate `{{ name }}` syntax when merging them, so values such as plugin names, device names and counts are interpolated instead of shown literally.
+- **Resolved Plugin-Settings Conflicts Reappearing After Restart**: Load the device's own published snapshot as a fallback revision baseline when the in-memory `_lastPublishedState` cache is empty, so resolution revisions, content hashes and `baseHash` lineage survive a restart.
+- **Repeated Plugin-Settings Conflicts When Both Devices Keep Local**: Detect symmetric keep-local revisions and converge both devices deterministically on the same winner instead of prompting forever.
 
 ## [0.7.2] - 2026-12-05
 

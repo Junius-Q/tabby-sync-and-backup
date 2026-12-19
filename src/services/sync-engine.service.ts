@@ -230,12 +230,19 @@ export class SyncEngineService {
                 console.warn('[tabby-sync-and-backup] Could not create Pre-Sync backup:', backupErr)
             }
 
-            // STEP 2: Fetch peer device states from cluster storage
-            const clusterStates = await this.syncService.fetchClusterDeviceStates(target)
+            // STEP 2: Fetch device states from cluster storage. The own published
+            // snapshot is included so revision lineage survives a restart when
+            // the in-memory previous-state cache is no longer available.
+            const clusterStates = await this.syncService.fetchClusterDeviceStates(target, true)
             console.log(`[tabby-sync-and-backup] Fetched ${clusterStates.length} device states from cluster.`)
 
             // STEP 3: Build local device state and merge
-            const cachedPreviousState = this.config.store?.syncAndBackup?._lastPublishedState || null
+            // mergeClusterStates filters out the own device state from the peer list,
+            // so it is safe (and needed as a fallback) to include it here.
+            const ownPublishedState = clusterStates.find(
+                state => state.deviceId === this.deviceIdentity.getDeviceId()
+            ) || null
+            const cachedPreviousState = this.config.store?.syncAndBackup?._lastPublishedState || ownPublishedState
             const localState = this.syncMerger.buildLocalDeviceState(cachedPreviousState)
 
             const { mergedState, result } = await this.syncMerger.mergeClusterStates(localState, clusterStates)
