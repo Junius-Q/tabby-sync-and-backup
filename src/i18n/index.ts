@@ -19,6 +19,16 @@ const PLUGIN_DICTS: Record<string, any> = {
     'zh': zhCN,
 }
 
+/**
+ * Tabby's ngx-translate parser interpolates `{{ name }}` templates, not the
+ * single-brace `{name}` placeholders used by this plugin's dictionaries.
+ * Normalize them while inserting so `translate.instant(key, params)` fills in
+ * plugin names, device names and other runtime values.
+ */
+function toNgxTemplate(value: string): string {
+    return value.replace(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g, '{{ $1 }}')
+}
+
 /** Fill in missing leaves only — never overwrite keys coming from Tabby core. */
 function mergeMissing(target: any, source: any): void {
     if (!source || typeof source !== 'object') return
@@ -30,7 +40,7 @@ function mergeMissing(target: any, source: any): void {
             }
             mergeMissing(target[key], srcVal)
         } else if (target[key] === undefined) {
-            target[key] = srcVal
+            target[key] = typeof srcVal === 'string' ? toNgxTemplate(srcVal) : srcVal
         }
     }
 }
